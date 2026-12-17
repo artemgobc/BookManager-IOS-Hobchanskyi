@@ -1,17 +1,18 @@
-//
-//  BookManagerApp.swift
-//  BookManager
-//
-//  Created by ІПЗ-31/1 on 17.12.2026.
-//
-
 import SwiftUI
 
 @main
 struct BookManagerApp: App {
+
+    // Спільне сховище книг
+    @StateObject private var readingList =
+        ReadingListService()
+
     var body: some Scene {
+
         WindowGroup {
+
             ContentView()
+                .environmentObject(readingList)
         }
     }
 }
